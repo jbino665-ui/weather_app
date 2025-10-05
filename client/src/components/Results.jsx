@@ -2,9 +2,12 @@ import React from 'react';
 import LikelihoodCard from './LikelihoodCard';
 import Charts from './Charts';
 import TrendsSection from './TrendsSection';
+import SafetyIndex from './SafetyIndex';
+import RiskAlerts from './RiskAlerts';
+import ActivityRecommendation from './ActivityRecommendation';
 
 const Results = ({ data }) => {
-  const { location, date, likelihoods, trends, metadata, isPrediction, predictions, type, disclaimer } = data;
+  const { location, date, likelihoods, trends, metadata, isPrediction, predictions, type, disclaimer, safetyIndex, riskAlerts, activityRecommendation } = data;
   
   // Check if this is a prediction result
   const isMLPrediction = isPrediction || type === 'prediction';
@@ -59,6 +62,21 @@ const Results = ({ data }) => {
           </div>
         </div>
       </div>
+
+      {/* Activity Recommendation - Display first as main feature */}
+      {activityRecommendation && (
+        <ActivityRecommendation recommendation={activityRecommendation} />
+      )}
+
+      {/* Risk Alerts - Display if available */}
+      {riskAlerts && riskAlerts.length > 0 && (
+        <RiskAlerts alerts={riskAlerts} />
+      )}
+
+      {/* Safety Index - Display if available */}
+      {safetyIndex && (
+        <SafetyIndex safetyData={safetyIndex} />
+      )}
 
       {/* ML Prediction Cards */}
       {isMLPrediction && predictions && (
@@ -252,5 +270,6 @@ const Results = ({ data }) => {
       </div>
     </div>
   );
-}
+};
+
 export default Results;

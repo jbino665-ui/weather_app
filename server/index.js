@@ -27,9 +27,11 @@ if (!fs.existsSync(exportsDir)) {
 // Routes
 const weatherRoutes = require('./routes/weather');
 const exportRoutes = require('./routes/export');
+const chatRoutes = require('./routes/chat');
 
 app.use('/api/weather', weatherRoutes);
 app.use('/api/export', exportRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

@@ -50,57 +50,36 @@ const DailyPlanner = () => {
       const data = await fetchWeeklyForecast(location.lat, location.lon, startDate);
       setWeeklyData(data);
     } catch (err) {
-      setError(err.message || 'Failed to fetch weekly forecast');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Header Section */}
-      <div className="glass rounded-2xl shadow-2xl p-8 mb-8 border border-white/30 hover-lift animate-gradient bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500">
-        <h1 className="text-4xl font-bold mb-3 flex items-center text-white">
-          <span className="mr-3 text-5xl">📅</span>
-          Plan My Day
-        </h1>
-        <p className="text-lg text-white/95 font-medium">
-          ✨ Get personalized activity recommendations based on 7-day weather forecasts
-        </p>
-      </div>
-
+    <div className="container mx-auto px-8 py-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Panel - Map and Controls */}
         <div className="lg:col-span-2 space-y-6">
           {/* Map Selector */}
-          <div className="glass rounded-2xl shadow-2xl p-6 hover-lift border border-white/30">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center">
-              <span className="mr-3 text-3xl">📍</span>
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Select Location
-              </span>
-            </h2>
-            <p className="text-sm text-gray-700 mb-4 font-medium">
-              🗺️ Click on the map to select your location for activity planning
-            </p>
+          <div className="bg-[#1a2942] rounded-2xl shadow-2xl p-6 border border-cyan-500/30">
+            <div className="flex items-center space-x-3 mb-6">
+              <svg className="w-6 h-6 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
+              </svg>
+              <svg className="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+              <span className="text-lg text-cyan-300 font-medium">Precipitation Probability</span>
+            </div>
             <MapSelector onLocationSelect={handleLocationSelect} />
-            {location && (
-              <div className="mt-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200 slide-up">
-                <p className="text-sm text-gray-800 font-semibold">
-                  <span className="text-purple-600">✓ Selected:</span> {location.lat.toFixed(4)}°, {location.lon.toFixed(4)}°
-                </p>
-              </div>
-            )}
           </div>
 
           {/* Weekly Calendar */}
           {weeklyData && (
-            <div className="glass rounded-2xl shadow-2xl p-6 fade-in border border-white/30">
-              <h2 className="text-2xl font-bold mb-6 flex items-center">
+            <div className="bg-[#1a2942] rounded-2xl shadow-2xl p-6 fade-in border border-cyan-500/30">
+              <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
                 <span className="mr-3 text-3xl">📊</span>
-                <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  7-Day Activity Plan
-                </span>
+                7-Day Activity Plan
               </h2>
               <WeeklyCalendar 
                 weeklyData={weeklyData} 
@@ -112,161 +91,174 @@ const DailyPlanner = () => {
 
         {/* Right Panel - Preferences and Actions */}
         <div className="space-y-6">
-          {/* Start Date Selector */}
-          <div className="glass rounded-2xl shadow-2xl p-6 hover-lift border border-white/30">
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-              <span className="mr-2 text-2xl">📅</span>
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Select Start Date
-              </span>
+          {/* Plan Window Selector */}
+          <div className="bg-[#1a2942] rounded-2xl shadow-2xl p-6 border border-cyan-500/30">
+            <h2 className="text-xl font-bold text-white mb-6 text-center tracking-wide">
+              SELECT PLAN WINDOW
             </h2>
-            <div className="space-y-3">
-              <label className="block text-sm font-semibold text-gray-700">
-                Choose the first day of your 7-day plan
-              </label>
-              <input
-                type="date"
-                value={startDate.toISOString().split('T')[0]}
-                onChange={handleDateChange}
-                min={new Date(1981, 0, 1).toISOString().split('T')[0]}
-                max={new Date(2030, 11, 31).toISOString().split('T')[0]}
-                className="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white font-semibold text-gray-800 hover:border-purple-400 transition-colors"
-              />
-              <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
-                <p className="text-sm text-gray-700 font-medium">
-                  📊 Planning for: <span className="font-bold text-purple-700">
-                    {startDate.toLocaleDateString('en-US', { 
-                      weekday: 'long', 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
-                  </span>
-                </p>
-                <p className="text-xs text-gray-600 mt-1">
-                  7-day forecast will start from this date
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm text-gray-300 mb-2">Start Date</label>
+                <input
+                  type="date"
+                  value={startDate.toISOString().split('T')[0]}
+                  onChange={handleDateChange}
+                  min={new Date(1981, 0, 1).toISOString().split('T')[0]}
+                  max={new Date(2030, 11, 31).toISOString().split('T')[0]}
+                  className="w-full px-3 py-2 bg-[#0f1c2e] border border-gray-600 rounded-lg text-white focus:outline-none focus:border-cyan-400 transition-colors"
+                />
+                <p className="text-xs text-gray-400 mt-1">
+                  {startDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - {new Date(startDate.getTime() + 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                 </p>
               </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setStartDate(new Date())}
-                  className="flex-1 py-2 px-3 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-lg hover:from-purple-200 hover:to-pink-200 transition-all text-sm font-bold border border-purple-200"
-                >
-                  📅 Today
-                </button>
-                <button
-                  onClick={() => {
-                    const tomorrow = new Date();
-                    tomorrow.setDate(tomorrow.getDate() + 1);
-                    setStartDate(tomorrow);
-                  }}
-                  className="flex-1 py-2 px-3 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-lg hover:from-purple-200 hover:to-pink-200 transition-all text-sm font-bold border border-purple-200"
-                >
-                  ➡️ Tomorrow
-                </button>
+              <div>
+                <label className="block text-sm text-gray-300 mb-2">Duration</label>
+                <div className="px-3 py-2 bg-[#0f1c2e] border border-gray-600 rounded-lg text-white font-semibold">
+                  7 Days
+                </div>
+                <p className="text-xs text-gray-400 mt-1">
+                  {startDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - {new Date(startDate.getTime() + 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Preferences Card */}
-          <div className="glass rounded-2xl shadow-2xl p-6 hover-lift border border-white/30">
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-              <span className="mr-2 text-2xl">⚙️</span>
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Activity Preferences
-              </span>
+          {/* Activity Filters */}
+          <div className="bg-[#1a2942] rounded-2xl shadow-2xl p-6 border border-cyan-500/30">
+            <h2 className="text-xl font-bold text-white mb-6 text-center tracking-wide">
+              FILTER BY ACTIVITY
             </h2>
             
-            {preferences.length > 0 ? (
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-2">
-                  {preferences.map((pref) => (
-                    <span
-                      key={pref}
-                      className="px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-full text-sm font-bold border-2 border-purple-200 hover-lift"
-                    >
-                      {pref}
-                    </span>
-                  ))}
-                </div>
-                <button
-                  onClick={() => setShowPreferences(true)}
-                  className="w-full py-3 px-4 bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 rounded-xl hover:from-gray-200 hover:to-gray-300 transition-all text-sm font-bold shadow-md hover:shadow-lg"
-                >
-                  ✏️ Edit Preferences
-                </button>
-              </div>
-            ) : (
+            <div className="flex flex-wrap gap-3">
+              {preferences.length > 0 ? (
+                preferences.map((pref) => (
+                  <button
+                    key={pref}
+                    className="px-4 py-2 bg-cyan-400 text-gray-900 rounded-full text-sm font-semibold hover:bg-cyan-300 transition-colors"
+                  >
+                    {pref}
+                  </button>
+                ))
+              ) : (
+                <>
+                  <button className="px-4 py-2 bg-cyan-400 text-gray-900 rounded-full text-sm font-semibold hover:bg-cyan-300 transition-colors">
+                    Photography
+                  </button>
+                  <button className="px-4 py-2 bg-gray-600 text-gray-300 rounded-full text-sm font-semibold hover:bg-gray-500 transition-colors">
+                    📷
+                  </button>
+                  <button className="px-4 py-2 bg-cyan-400 text-gray-900 rounded-full text-sm font-semibold hover:bg-cyan-300 transition-colors">
+                    Hiking
+                  </button>
+                  <button className="px-4 py-2 bg-gray-600 text-gray-300 rounded-full text-sm font-semibold hover:bg-gray-500 transition-colors">
+                    🥾
+                  </button>
+                </>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-3 mt-3">
+              <button className="px-4 py-2 bg-gray-600 text-gray-300 rounded-full text-sm font-semibold hover:bg-gray-500 transition-colors">
+                Camping
+              </button>
+              <button className="px-4 py-2 bg-gray-600 text-gray-300 rounded-full text-sm font-semibold hover:bg-gray-500 transition-colors">
+                🏕️
+              </button>
+              <button
+                onClick={() => setShowPreferences(true)}
+                className="px-4 py-2 bg-gray-700 text-gray-200 rounded-full text-sm font-semibold hover:bg-gray-600 transition-colors border border-gray-500"
+              >
+                Add New +
+              </button>
+              <button className="px-4 py-2 bg-green-600 text-white rounded-full text-sm font-semibold hover:bg-green-500 transition-colors">
+                +
+              </button>
+            </div>
+          </div>
+
+          {/* Advanced Thresholds */}
+          <div className="bg-[#1a2942] rounded-2xl shadow-2xl p-6 border border-cyan-500/30">
+            <h2 className="text-xl font-bold text-white mb-6 text-center tracking-wide">
+              ADVANCED THRESHOLDS
+            </h2>
+            
+            <div className="space-y-6">
               <div>
-                <p className="text-sm text-gray-700 mb-3 font-medium">
-                  ✨ Set your favorite activities to get personalized recommendations
-                </p>
-                <button
-                  onClick={() => setShowPreferences(true)}
-                  className="w-full py-3 px-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all font-bold shadow-lg hover:shadow-xl hover-lift"
-                >
-                  🎯 Set Preferences
-                </button>
+                <div className="flex justify-between text-sm text-gray-300 mb-2">
+                  <span>Max Temp: 28°C</span>
+                </div>
+                <input type="range" min="0" max="50" defaultValue="28" className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" />
               </div>
-            )}
+              
+              <div>
+                <div className="flex justify-between text-sm text-gray-300 mb-2">
+                  <span>Min Wind: 5km/h</span>
+                </div>
+                <input type="range" min="0" max="100" defaultValue="5" className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" />
+              </div>
+              
+              <div>
+                <div className="flex justify-between text-sm text-gray-300 mb-2">
+                  <span>Precip. Chance: &lt; 20%</span>
+                  <button className="text-gray-400 hover:text-gray-200">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd"/>
+                    </svg>
+                  </button>
+                </div>
+                <input type="range" min="0" max="100" defaultValue="20" className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" />
+              </div>
+            </div>
           </div>
 
           {/* Get Plan Button */}
-          <div className="glass rounded-2xl shadow-2xl p-6 border border-white/30">
-            <button
-              onClick={handleGetPlan}
-              disabled={!location || loading}
-              className={`w-full py-5 px-6 rounded-xl font-bold text-lg transition-all ${
-                !location || loading
-                  ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 text-white hover:from-purple-600 hover:via-pink-600 hover:to-purple-600 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 animate-gradient'
-              }`}
-            >
-              {loading ? (
-                <span className="flex items-center justify-center">
-                  <svg className="animate-spin h-6 w-6 mr-3" viewBox="0 0 24 24">
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      fill="none"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                  </svg>
-                  Loading Your Plan...
-                </span>
-              ) : (
-                <span className="flex items-center justify-center">
-                  <span className="mr-2 text-xl">🎯</span>
-                  Get My 7-Day Plan
-                </span>
-              )}
-            </button>
-
-            {error && (
-              <div className="mt-4 p-4 bg-red-50 border-2 border-red-300 rounded-xl slide-up">
-                <p className="text-sm text-red-700 flex items-center font-semibold">
-                  <span className="mr-2 text-lg">⚠️</span>
-                  {error}
-                </p>
-              </div>
+          <button
+            onClick={handleGetPlan}
+            disabled={!location || loading}
+            className={`w-full py-6 px-6 rounded-xl font-bold text-xl transition-all ${
+              !location || loading
+                ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                : 'bg-gradient-to-r from-orange-500 to-orange-600 text-white hover:from-orange-600 hover:to-orange-700 shadow-xl hover:shadow-2xl transform hover:scale-105'
+            }`}
+          >
+            {loading ? (
+              <span className="flex items-center justify-center">
+                <svg className="animate-spin h-6 w-6 mr-3" viewBox="0 0 24 24">
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    fill="none"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                LOADING...
+              </span>
+            ) : (
+              'GET MY 7-DAY INTELLIGENCE PLAN'
             )}
-          </div>
+          </button>
 
-          {/* Info Panel */}
-          <div className="glass rounded-2xl shadow-2xl p-6 border border-white/30 hover-lift">
+          {error && (
+            <div className="mt-4 p-4 bg-red-900/50 border border-red-500 rounded-xl slide-up">
+              <p className="text-sm text-red-200 flex items-center font-semibold">
+                <span className="mr-2 text-lg">⚠️</span>
+                {error}
+              </p>
+            </div>
+          )}
+
+          {/* Info Panel - Hidden in new design */}
+          <div className="hidden">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center">
               <span className="mr-2 text-2xl">ℹ️</span>
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                How it works
-              </span>
+              <span>How it works</span>
             </h3>
             <ul className="space-y-3 text-sm text-gray-700 font-medium">
               <li className="flex items-start p-2 rounded-lg hover:bg-white/50 transition-colors">
@@ -288,26 +280,14 @@ const DailyPlanner = () => {
             </ul>
           </div>
 
-          {/* Activities Info */}
-          <div className="glass rounded-2xl shadow-2xl p-6 border border-white/30 hover-lift">
+          {/* Activities Info - Hidden in new design */}
+          <div className="hidden">
             <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center">
               <span className="mr-2 text-2xl">🎯</span>
               <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                 Available Activities
               </span>
             </h3>
-            <div className="grid grid-cols-2 gap-2 text-sm font-medium">
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg hover-lift border border-blue-200">🥾 Hiking</div>
-              <div className="p-3 bg-gradient-to-br from-green-50 to-green-100 rounded-lg hover-lift border border-green-200">🏃 Running</div>
-              <div className="p-3 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg hover-lift border border-yellow-200">🚴 Cycling</div>
-              <div className="p-3 bg-gradient-to-br from-pink-50 to-pink-100 rounded-lg hover-lift border border-pink-200">🧺 Picnic</div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg hover-lift border border-purple-200">⚽ Sports</div>
-              <div className="p-3 bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg hover-lift border border-indigo-200">📷 Photography</div>
-              <div className="p-3 bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg hover-lift border border-cyan-200">🏖️ Beach</div>
-              <div className="p-3 bg-gradient-to-br from-teal-50 to-teal-100 rounded-lg hover-lift border border-teal-200">🎣 Fishing</div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg hover-lift border border-orange-200">⛺ Camping</div>
-              <div className="p-3 bg-gradient-to-br from-violet-50 to-violet-100 rounded-lg hover-lift border border-violet-200">🌟 Stargazing</div>
-            </div>
           </div>
         </div>
       </div>

@@ -14,7 +14,11 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: #0a1628;
+  background-image: 
+    radial-gradient(at 20% 30%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(147, 51, 234, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
   min-height: 100vh;
 }
 
@@ -173,4 +177,141 @@ code {
   background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
   background-size: 1000px 100%;
   animation: shimmer 2s linear infinite;
+}
+
+/* 3D Transform effects */
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) translateZ(0px);
+  }
+  50% {
+    transform: translateY(-20px) translateZ(10px);
+  }
+}
+
+.float-3d {
+  animation: float3D 6s ease-in-out infinite;
+}
+
+/* Rotating 3D effect */
+@keyframes rotate3D {
+  0% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: rotateY(180deg) rotateX(10deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(0deg);
+  }
+}
+
+.rotate-3d {
+  animation: rotate3D 20s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* Depth pulse effect */
+@keyframes depthPulse {
+  0%, 100% {
+    transform: scale(1) translateZ(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05) translateZ(20px);
+    opacity: 1;
+  }
+}
+
+.depth-pulse {
+  animation: depthPulse 4s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Parallax layers */
+.parallax-layer {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+/* 3D Card flip effect */
+@keyframes cardFlip {
+  0% {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(360deg);
+  }
+}
+
+.card-flip-3d {
+  animation: cardFlip 10s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* Glowing 3D border effect */
+.glow-3d {
+  position: relative;
+  box-shadow: 
+    0 0 10px rgba(22, 211, 238, 0.3),
+    0 0 20px rgba(22, 211, 238, 0.2),
+    0 0 30px rgba(22, 211, 238, 0.1),
+    inset 0 0 10px rgba(22, 211, 238, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glow-3d:hover {
+  box-shadow: 
+    0 0 20px rgba(22, 211, 238, 0.5),
+    0 0 40px rgba(22, 211, 238, 0.3),
+    0 0 60px rgba(22, 211, 238, 0.2),
+    inset 0 0 20px rgba(22, 211, 238, 0.2);
+  transform: translateZ(10px) scale(1.02);
+}
+
+/* Perspective container */
+.perspective-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* 3D Tilt on hover */
+.tilt-3d {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-3d:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(10px);
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Enhanced dark mode scrollbar for timeline */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1628;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #06b6d4, #8b5cf6);
+  border-radius: 4px;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0891b2, #7c3aed);
 }

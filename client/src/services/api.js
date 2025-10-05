@@ -128,12 +128,23 @@ export const fetchWeeklyForecast = async (lat, lon, startDate) => {
     if (startDate) {
       params.startDate = startDate.toISOString().split('T')[0];
     }
+    console.log('🌐 API Request - Weekly Forecast');
+    console.log('📍 Coordinates:', { lat, lon });
+    console.log('📅 Start Date:', params.startDate);
+    console.log('🔗 URL:', `${API_BASE_URL}/weather/weekly`);
+    console.log('📦 Params:', params);
+    
     const response = await axios.get(`${API_BASE_URL}/weather/weekly`, {
       params
     });
+    
+    console.log('✅ API Response Status:', response.status);
+    console.log('📊 Response Data:', response.data);
+    
     return response.data;
   } catch (error) {
-    console.error('API Error:', error);
+    console.error('❌ API Error:', error);
+    console.error('❌ Error Response:', error.response?.data);
     throw new Error(error.response?.data?.message || 'Failed to fetch weekly forecast');
   }
 };

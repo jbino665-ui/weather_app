@@ -71,29 +71,35 @@ const MapSelector = ({ onLocationSelect }) => {
 
   return (
     <div className="space-y-4">
-      {/* Search Bar */}
-      <div className="flex space-x-2">
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          onKeyPress={handleKeyPress}
-          placeholder="Search for a location (e.g., New York, Miami, Tokyo)"
-          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        <button
-          onClick={handleSearch}
-          disabled={searching}
-          className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors disabled:bg-gray-300"
-        >
-          {searching ? '🔍' : '🔎'} Search
-        </button>
-      </div>
+      {/* Map Container with Search Overlay */}
+      <div className="relative h-[500px] rounded-xl overflow-hidden border border-cyan-500/30">
+        {/* Search Bar Overlay */}
+        <div className="absolute top-4 left-4 right-4 z-[1000] flex space-x-2">
+          <div className="flex-1 relative">
+            <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Search a city or coordinates..."
+              className="w-full pl-10 pr-4 py-3 bg-gray-800/90 backdrop-blur-sm text-white border border-gray-600 rounded-lg focus:outline-none focus:border-cyan-400 transition-colors placeholder-gray-400"
+            />
+          </div>
+          <button
+            onClick={handleSearch}
+            disabled={searching}
+            className="px-6 py-3 bg-cyan-400 text-gray-900 rounded-lg hover:bg-cyan-300 transition-colors disabled:bg-gray-600 disabled:text-gray-400 font-semibold"
+          >
+            🔎
+          </button>
+        </div>
 
-      {/* Map */}
-      <div className="h-96 rounded-lg overflow-hidden border-2 border-gray-200">
+        {/* 2D Map */}
         <MapContainer
-          center={[40.7128, -74.0060]} // Default: New York City
+          center={[40.7128, -74.0060]}
           zoom={4}
           style={{ height: '100%', width: '100%' }}
           ref={mapRef}
@@ -106,8 +112,9 @@ const MapSelector = ({ onLocationSelect }) => {
         </MapContainer>
       </div>
 
-      <p className="text-xs text-gray-500 text-center">
-        💡 Tip: Click anywhere on the map to select a location, or use the search bar above
+      {/* Info Text */}
+      <p className="text-xs text-gray-400 text-center">
+        💡 Click on the map or search for a location
       </p>
     </div>
   );

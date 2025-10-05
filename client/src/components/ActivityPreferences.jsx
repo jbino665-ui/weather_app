@@ -25,10 +25,10 @@ const ActivityPreferences = ({ currentPreferences, onSave, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+      <div className="bg-[#1a2942] rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-cyan-500/30">
         {/* Header */}
-        <div className="sticky top-0 bg-gradient-to-r from-purple-500 to-pink-500 text-white p-6 rounded-t-lg">
+        <div className="sticky top-0 bg-gradient-to-r from-cyan-600 to-blue-600 text-white p-6 rounded-t-2xl">
           <h2 className="text-2xl font-bold flex items-center">
             <span className="mr-3">⚙️</span>
             Activity Preferences
@@ -44,17 +44,17 @@ const ActivityPreferences = ({ currentPreferences, onSave, onClose }) => {
           <div className="flex gap-3 mb-6">
             <button
               onClick={handleSelectAll}
-              className="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors text-sm font-medium"
+              className="px-4 py-2 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 transition-colors text-sm font-medium"
             >
               Select All
             </button>
             <button
               onClick={handleClearAll}
-              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm font-medium"
+              className="px-4 py-2 bg-gray-600 text-gray-200 rounded-lg hover:bg-gray-700 transition-colors text-sm font-medium"
             >
               Clear All
             </button>
-            <div className="ml-auto text-sm text-gray-600 flex items-center">
+            <div className="ml-auto text-sm text-gray-300 flex items-center">
               <span className="font-semibold">{selected.length}</span>
               <span className="ml-1">selected</span>
             </div>
@@ -70,19 +70,19 @@ const ActivityPreferences = ({ currentPreferences, onSave, onClose }) => {
                   onClick={() => toggleActivity(key)}
                   className={`p-4 rounded-lg border-2 transition-all text-left ${
                     isSelected
-                      ? 'border-purple-500 bg-purple-50 shadow-md'
-                      : 'border-gray-200 bg-white hover:border-purple-300 hover:bg-purple-50'
+                      ? 'border-cyan-400 bg-cyan-900/30 shadow-md'
+                      : 'border-gray-600 bg-gray-800/50 hover:border-cyan-500 hover:bg-cyan-900/20'
                   }`}
                 >
                   <div className="flex items-center">
                     <span className="text-3xl mr-3">{activity.icon}</span>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-gray-800">{activity.name}</h3>
-                      <p className="text-xs text-gray-500 capitalize">{activity.category}</p>
+                      <h3 className="font-semibold text-white">{activity.name}</h3>
+                      <p className="text-xs text-gray-400 capitalize">{activity.category}</p>
                     </div>
                     {isSelected && (
                       <svg
-                        className="w-6 h-6 text-purple-500"
+                        className="w-6 h-6 text-cyan-400"
                         fill="currentColor"
                         viewBox="0 0 20 20"
                       >
@@ -101,8 +101,8 @@ const ActivityPreferences = ({ currentPreferences, onSave, onClose }) => {
 
           {/* Info Message */}
           {selected.length === 0 && (
-            <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <p className="text-sm text-yellow-800 flex items-center">
+            <div className="mt-6 p-4 bg-yellow-900/30 border border-yellow-600 rounded-lg">
+              <p className="text-sm text-yellow-200 flex items-center">
                 <span className="mr-2">💡</span>
                 Select at least one activity to get personalized recommendations, or leave empty to see all activities.
               </p>
@@ -111,16 +111,16 @@ const ActivityPreferences = ({ currentPreferences, onSave, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="sticky bottom-0 bg-gray-50 p-6 rounded-b-lg border-t flex gap-3">
+        <div className="sticky bottom-0 bg-[#0f1c2e] p-6 rounded-b-2xl border-t border-gray-700 flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 py-3 px-6 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium"
+            className="flex-1 py-3 px-6 bg-gray-700 text-gray-200 rounded-lg hover:bg-gray-600 transition-colors font-medium"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
-            className="flex-1 py-3 px-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all font-medium shadow-lg"
+            className="flex-1 py-3 px-6 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all font-medium shadow-lg"
           >
             Save Preferences
           </button>

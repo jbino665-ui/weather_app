@@ -1,56 +1,52 @@
 import React, { useState } from 'react';
-import Dashboard from './components/Dashboard';
-import DailyPlanner from './components/DailyPlanner';
+import UnifiedDashboard from './components/UnifiedDashboard';
 import Header from './components/Header';
+import SpaceBackground3D from './components/SpaceBackground3D';
+import ChatAssistant from './components/ChatAssistant';
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
-  const [currentView, setCurrentView] = useState('dashboard'); // 'dashboard' or 'planner'
+  const [weatherContext, setWeatherContext] = useState(null);
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
-      <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+    <div className={`min-h-screen bg-[#0a1628] ${darkMode ? 'dark' : ''} relative overflow-hidden`}>
+      {/* 3D Space Background */}
+      <SpaceBackground3D />
       
-      {/* Navigation Tabs */}
-      <div className="glass shadow-lg sticky top-0 z-40 border-b border-white/20">
-        <div className="container mx-auto px-4">
-          <div className="flex space-x-2">
-            <button
-              onClick={() => setCurrentView('dashboard')}
-              className={`px-8 py-4 font-bold transition-all relative group ${
-                currentView === 'dashboard'
-                  ? 'text-blue-600 bg-gradient-to-br from-blue-50 to-blue-100'
-                  : 'text-gray-700 hover:text-blue-600 hover:bg-white/50'
-              }`}
+      {/* Main Content Wrapper */}
+      <div className="relative z-10">
+        <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+      
+      {/* Navigation Bar */}
+      <div className="bg-[#132337] shadow-lg sticky top-0 z-40 border-b border-gray-700/50">
+        <div className="container mx-auto px-8">
+          <div className="flex items-center justify-between py-5">
+            <div className="flex items-center space-x-3">
+              <span className="text-2xl">🌤️</span>
+              <h2 className="text-xl font-bold text-white tracking-wide">
+                Weather Intelligence Dashboard
+              </h2>
+            </div>
+            <a
+              href="https://power.larc.nasa.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-2 font-semibold transition-all text-gray-400 hover:text-gray-200 border border-gray-600 rounded-lg hover:border-cyan-400"
             >
-              <span className="mr-2 text-xl">🌤️</span>
-              <span className="text-base">Weather Analysis</span>
-              {currentView === 'dashboard' && (
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-t-full"></div>
-              )}
-            </button>
-            <button
-              onClick={() => setCurrentView('planner')}
-              className={`px-8 py-4 font-bold transition-all relative group ${
-                currentView === 'planner'
-                  ? 'text-purple-600 bg-gradient-to-br from-purple-50 to-pink-100'
-                  : 'text-gray-700 hover:text-purple-600 hover:bg-white/50'
-              }`}
-            >
-              <span className="mr-2 text-xl">📅</span>
-              <span className="text-base">Plan My Day</span>
-              {currentView === 'planner' && (
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-t-full"></div>
-              )}
-            </button>
+              <span className="text-sm tracking-wide">🛰️ NASA POWER API</span>
+            </a>
           </div>
         </div>
       </div>
 
       {/* Content */}
       <div className="slide-up">
-        {currentView === 'dashboard' ? <Dashboard /> : <DailyPlanner />}
+        <UnifiedDashboard />
       </div>
+      </div>
+
+      {/* AI Chat Assistant */}
+      <ChatAssistant weatherContext={weatherContext} />
     </div>
   );
 }
